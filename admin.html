@@ -12,252 +12,712 @@ header{background:#102b55;color:white;padding:20px}
 main{max-width:850px;margin:25px auto;padding:15px}
 .card{background:white;padding:22px;border-radius:12px;margin-bottom:18px}
 input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccd5e2;border-radius:7px;box-sizing:border-box}
-button{padding:12px 18px;border:0;border-radius:7px;background:#102b55;color:white;cursor:pointer;font-weight:bold}
+button{padding:12px 18px;border:0;border-radius:7px;background:#102b55;color:white;cursor:pointer;font-weight:bold;margin:4px 4px 4px 0}
 button.secondary{background:#68778b}
-button:disabled{opacity:.5}
+button.danger{background:#b42318}
+button:disabled{opacity:.5;cursor:not-allowed}
 label{font-weight:bold;font-size:14px}
 h2{margin-top:0}
-.hidden{display:none}
-#message{padding:12px;border-radius:7px;margin:12px 0}
+.hidden{display:none!important}
+#message{padding:12px;border-radius:7px;margin:12px 0;white-space:pre-wrap}
 .small{font-size:13px;color:#68778b}
+.product{padding:15px 0;border-bottom:1px solid #ddd}
+.product:last-child{border-bottom:0}
+.product-actions{margin-top:10px}
+.media-item{padding:9px;background:#f2f5fa;border-radius:7px;margin:7px 0}
+.media-item label{font-weight:normal}
+.media-item input{width:auto;margin:0 7px 0 0}
+.notice{background:#fff8e6;padding:10px;border-radius:7px;font-size:13px;color:#795400}
 </style>
 </head>
 <body>
+
 <header>
-  <h2>RAYZON – Admin Panel</h2>
-  <div>Product Management</div>
+<h2>RAYZON – Admin Panel</h2>
+<div>Product Management</div>
 </header>
+
 <main>
-  <section class="card" id="loginBox">
-    <h2>Admin Login</h2>
-    <label>Email</label>
-    <input type="email" id="email" placeholder="Admin email">
-    <label>Password</label>
-    <input type="password" id="password" placeholder="Admin password">
-    <button onclick="login()">Login</button>
-  </section>
 
-  <section id="adminBox" class="hidden">
-    <div class="card">
-      <h2>Welcome, Admin</h2>
-      <button class="secondary" onclick="logout()">Logout</button>
-      <p class="small">Only your authorized admin account can save products.</p>
-    </div>
+<section class="card" id="loginBox">
+<h2>Admin Login</h2>
+<label>Email</label>
+<input type="email" id="email" placeholder="Admin email">
+<label>Password</label>
+<input type="password" id="password" placeholder="Admin password">
+<button type="button" onclick="login()">Login</button>
+<div id="loginMessage" class="small"></div>
+</section>
 
-    <div class="card">
-      <h2>Add New Product</h2>
-      <form id="productForm">
-        <label>Product Name *</label>
-        <input id="name" required>
+<section id="adminBox" class="hidden">
 
-        <label>Category *</label>
-        <select id="category" required></select>
+<div class="card">
+<h2>Welcome, Admin</h2>
+<button class="secondary" type="button" onclick="logout()">Logout</button>
+<p class="small">Product Management – Rayzon</p>
+</div>
 
-        <label>SKU</label>
-        <input id="sku">
+<div class="card">
 
-        <label>Description</label>
-        <textarea id="description" rows="4"></textarea>
+<h2 id="formTitle">Add New Product</h2>
 
-        <label>Wholesale Price (LKR) *</label>
-        <input id="price" type="number" min="0" step="0.01" required>
+<form id="productForm">
 
-        <label>Stock Status</label>
-        <select id="stock">
-          <option>In Stock</option>
-          <option>Out of Stock</option>
-          <option>Pre Order</option>
-        </select>
+<label>Product Name *</label>
+<input id="name" required>
 
-        <label>Product Variations</label>
-        <textarea id="variations" rows="4"
-        placeholder="Example: 2GB RAM | 45000&#10;4GB RAM | 55000"></textarea>
-        <p class="small">ஒவ்வொரு Variation-ஐயும் தனி வரியில் எழுதவும். வடிவம்: பெயர் | விலை. Variations இல்லையெனில் காலியாக விடவும்.</p>
+<label>Category *</label>
+<select id="category" required></select>
 
-        <label>Product Images (Maximum 10)</label>
-        <input id="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
-        <p class="small">Upload செய்வதற்கு முன் படங்களின் எண்ணிக்கை மற்றும் அளவைச் சரிபார்க்கவும்.</p>
+<label>SKU</label>
+<input id="sku">
 
-        <label>Product Video (Optional, 1 video)</label>
-        <input id="video" type="file" accept="video/mp4,video/webm">
+<label>Description</label>
+<textarea id="description" rows="4"></textarea>
 
-        <button type="submit" id="saveBtn">Save Product</button>
-      </form>
-      <div id="message" class="hidden"></div>
-    </div>
+<label>Wholesale Price (LKR) *</label>
+<input id="price" type="number" min="0" step="0.01" required>
 
-    <div class="card">
-      <h2>Existing Products</h2>
-      <div id="productList">Loading...</div>
-    </div>
-  </section>
+<label>Stock Status</label>
+<select id="stock">
+<option>In Stock</option>
+<option>Out of Stock</option>
+<option>Pre Order</option>
+</select>
+
+<label>Product Variations</label>
+<textarea id="variations" rows="4"
+placeholder="Example: 2MP | 4000&#10;4MP | 5000"></textarea>
+<p class="small">ஒவ்வொரு Variation-ஐயும் தனி வரியில் எழுதவும். Format: Name | Price. Variations இல்லையெனில் காலியாக விடவும்.</p>
+
+<div id="existingMedia" class="hidden">
+<label>Existing Product Images</label>
+<div id="existingImages"></div>
+<p class="small">நீக்க வேண்டிய படங்களுக்கு Remove என்பதைத் தேர்வு செய்யவும்.</p>
+<label>Current Video</label>
+<div id="currentVideo" class="small"></div>
+</div>
+
+<label>Add Product Images (Maximum 10 in total)</label>
+<input id="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+<p class="small">Edit செய்யும்போது புதிய படங்களைச் சேர்க்கலாம். மொத்தம் 10 படங்கள் மட்டுமே அனுமதி.</p>
+
+<label>Product Video (Optional)</label>
+<input id="video" type="file" accept="video/mp4,video/webm">
+<p class="small">புதிய Video தேர்வு செய்யாவிட்டால் பழைய Video இருக்கும்.</p>
+
+<button type="submit" id="saveBtn">Save Product</button>
+<button type="button" class="secondary hidden" id="cancelBtn" onclick="cancelEdit()">Cancel Edit</button>
+
+</form>
+
+<div id="message" class="hidden"></div>
+</div>
+
+<div class="card">
+<h2>Existing Products</h2>
+<div id="productList">Loading...</div>
+</div>
+
+</section>
 </main>
 
 <script>
 const SUPABASE_URL="https://bqsweyjgqouhzsclycry.supabase.co";
 const SUPABASE_KEY="sb_publishable_BFvnrvssoL2j3Qklo0FaEg_IU_20Ryo";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
 
+let editingProductId=null;
+let existingImages=[];
+let existingVideo=null;
+
+function escapeHtml(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
 function message(text,error=false){
-  $("message").textContent=text;
-  $("message").style.background=error?"#ffe8e8":"#e3f6eb";
-  $("message").style.color=error?"#a00000":"#126238";
-  $("message").classList.remove("hidden");
+$("message").textContent=text;
+$("message").style.background=error?"#ffe8e8":"#e3f6eb";
+$("message").style.color=error?"#a00000":"#126238";
+$("message").classList.remove("hidden");
 }
 
 async function login(){
-  const {data,error}=await db.auth.signInWithPassword({
-    email:$("email").value.trim(),
-    password:$("password").value
-  });
-  if(error){alert("Login failed: "+error.message);return;}
-  await showAdmin();
+$("loginMessage").textContent="Logging in...";
+
+const {error}=await db.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
+});
+
+if(error){
+$("loginMessage").textContent="Login failed: "+error.message;
+return;
+}
+
+$("loginMessage").textContent="";
+await showAdmin();
 }
 
 async function logout(){
-  await db.auth.signOut();
-  $("adminBox").classList.add("hidden");
-  $("loginBox").classList.remove("hidden");
+await db.auth.signOut();
+$("adminBox").classList.add("hidden");
+$("loginBox").classList.remove("hidden");
+resetForm();
 }
 
 async function showAdmin(){
-  const {data:{user}}=await db.auth.getUser();
-  if(!user)return;
-  $("loginBox").classList.add("hidden");
-  $("adminBox").classList.remove("hidden");
-  await loadCategories();
-  await loadProducts();
+const {data:{user},error}=await db.auth.getUser();
+if(error||!user)return;
+
+$("loginBox").classList.add("hidden");
+$("adminBox").classList.remove("hidden");
+
+await loadCategories();
+await loadProducts();
 }
 
-async function loadCategories(){
-  const {data,error}=await db.from("categories").select("id,name").order("name");
-  if(error){message(error.message,true);return;}
-  $("category").innerHTML=(data||[]).map(c=>
-    `<option value="${c.id}">${escapeHtml(c.name)}</option>`
-  ).join("");
+async function loadCategories(selectedId=null){
+const {data,error}=await db
+.from("categories")
+.select("id,name")
+.order("name");
+
+if(error){
+message("Category error: "+error.message,true);
+return;
 }
 
-function escapeHtml(s){
-  return String(s??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+$("category").innerHTML=(data||[]).map(c=>
+`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`
+).join("");
+
+if(selectedId!==null){
+$("category").value=String(selectedId);
 }
 
-async function uploadFile(file,path){
-  const {error}=await db.storage.from("product-media").upload(path,file,{
-    upsert:false,
-    contentType:file.type
-  });
-  if(error)throw error;
-  const {data}=db.storage.from("product-media").getPublicUrl(path);
-  return data.publicUrl;
+if(!data||data.length===0){
+message("No categories found.",true);
+}
+}
+
+function safeFileName(originalName){
+const parts=String(originalName||"image").split(".");
+const extension=(parts.length>1?parts.pop():"")
+.toLowerCase()
+.replace(/[^a-z0-9]/g,"")
+.slice(0,8);
+
+const base=parts.join(".")
+.normalize("NFKD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-zA-Z0-9_-]+/g,"-")
+.replace(/^-+|-+$/g,"")
+.toLowerCase()
+.slice(0,50)||"file";
+
+return base+(extension?"."+extension:"");
+}
+
+async function uploadFile(file,productId,prefix=""){
+const path=`${productId}/${prefix}${crypto.randomUUID()}-${safeFileName(file.name)}`;
+
+const {error}=await db.storage
+.from("product-media")
+.upload(path,file,{
+upsert:false,
+contentType:file.type
+});
+
+if(error)throw error;
+
+const {data}=db.storage
+.from("product-media")
+.getPublicUrl(path);
+
+return data.publicUrl;
+}
+
+function storagePathFromUrl(url){
+const marker="/storage/v1/object/public/product-media/";
+const at=String(url||"").indexOf(marker);
+
+if(at<0)return null;
+
+try{
+return decodeURIComponent(String(url).slice(at+marker.length));
+}catch(e){
+return String(url).slice(at+marker.length);
+}
+}
+
+async function removeStorageFiles(urls){
+const paths=urls.map(storagePathFromUrl).filter(Boolean);
+
+if(!paths.length)return;
+
+const {error}=await db.storage
+.from("product-media")
+.remove(paths);
+
+if(error){
+throw new Error("Database updated, but Storage file cleanup failed: "+error.message);
+}
+}
+
+function parseVariations(){
+const lines=$("variations").value
+.split(/\r?\n/)
+.map(x=>x.trim())
+.filter(Boolean);
+
+return lines.map(line=>{
+const parts=line.split("|");
+
+const price=parts.length===2
+?Number(parts[1].trim())
+:NaN;
+
+if(
+parts.length!==2||
+!parts[0].trim()||
+!Number.isFinite(price)||
+price<0
+){
+throw new Error(`Invalid variation: "${line}". Use Name | Price.`);
+}
+
+return {
+variation_name:parts[0].trim(),
+wholesale_price:price
+};
+});
+}
+
+function resetForm(){
+$("productForm").reset();
+
+editingProductId=null;
+existingImages=[];
+existingVideo=null;
+
+$("formTitle").textContent="Add New Product";
+$("saveBtn").textContent="Save Product";
+$("cancelBtn").classList.add("hidden");
+
+$("existingMedia").classList.add("hidden");
+$("existingImages").innerHTML="";
+$("currentVideo").innerHTML="";
+}
+
+function cancelEdit(){
+resetForm();
+$("message").classList.add("hidden");
+}
+
+async function editProduct(id){
+$("message").classList.add("hidden");
+
+try{
+const [
+productResult,
+variationResult,
+imageResult
+]=await Promise.all([
+
+db.from("products")
+.select("*")
+.eq("id",id)
+.single(),
+
+db.from("product_variations")
+.select("variation_name,wholesale_price")
+.eq("product_id",id),
+
+db.from("product_images")
+.select("image_url,display_order")
+.eq("product_id",id)
+.order("display_order")
+
+]);
+
+if(productResult.error)throw productResult.error;
+if(variationResult.error)throw variationResult.error;
+if(imageResult.error)throw imageResult.error;
+
+const product=productResult.data;
+
+editingProductId=id;
+existingImages=imageResult.data||[];
+existingVideo=product.video_url||null;
+
+$("name").value=product.name||"";
+$("sku").value=product.sku||"";
+$("description").value=product.description||"";
+$("price").value=product.wholesale_price??"";
+$("stock").value=product.stock_status||"In Stock";
+
+$("variations").value=(variationResult.data||[])
+.map(v=>`${v.variation_name} | ${v.wholesale_price}`)
+.join("\n");
+
+await loadCategories(product.category_id);
+
+$("existingImages").innerHTML=existingImages.length
+?existingImages.map((im,i)=>`
+<div class="media-item">
+<a href="${escapeHtml(im.image_url)}" target="_blank" rel="noopener">Image ${i+1}</a>
+<label>
+<input type="checkbox" class="removeImage" value="${escapeHtml(im.image_url)}">
+Remove this image
+</label>
+</div>
+`).join("")
+:"<p class='small'>No existing images.</p>";
+
+$("currentVideo").innerHTML=existingVideo
+?`<a href="${escapeHtml(existingVideo)}" target="_blank" rel="noopener">View current video</a>`
+:"No video uploaded.";
+
+$("existingMedia").classList.remove("hidden");
+
+$("formTitle").textContent="Edit Product";
+$("saveBtn").textContent="Update Product";
+$("cancelBtn").classList.remove("hidden");
+
+$("productForm").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}catch(err){
+message("Could not open product: "+err.message,true);
+}
+}
+
+async function deleteProduct(id,name){
+if(!confirm(
+`Are you sure you want to delete "${name}"?\n\nThis cannot be undone.`
+))return;
+
+try{
+
+const [
+imageResult,
+productResult
+]=await Promise.all([
+
+db.from("product_images")
+.select("image_url")
+.eq("product_id",id),
+
+db.from("products")
+.select("video_url")
+.eq("id",id)
+.single()
+
+]);
+
+if(imageResult.error)throw imageResult.error;
+if(productResult.error)throw productResult.error;
+
+const urls=(imageResult.data||[])
+.map(x=>x.image_url);
+
+if(productResult.data.video_url){
+urls.push(productResult.data.video_url);
+}
+
+// Delete variation records first
+const {error:variationError}=await db
+.from("product_variations")
+.delete()
+.eq("product_id",id);
+
+if(variationError)throw variationError;
+
+// Delete image records
+const {error:imageError}=await db
+.from("product_images")
+.delete()
+.eq("product_id",id);
+
+if(imageError)throw imageError;
+
+// Delete product record
+const {error:productError}=await db
+.from("products")
+.delete()
+.eq("id",id);
+
+if(productError)throw productError;
+
+if(editingProductId===id)resetForm();
+
+await loadProducts();
+
+try{
+await removeStorageFiles(urls);
+message("Product deleted successfully.");
+}catch(storageError){
+message("Product deleted from database, but some media files may remain in Storage. "+storageError.message,true);
+}
+
+}catch(err){
+message("Delete failed: "+err.message,true);
+}
 }
 
 $("productForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const btn=$("saveBtn");
-  btn.disabled=true;
-  $("message").classList.add("hidden");
+e.preventDefault();
 
-  try{
-    const imageFiles=Array.from($("images").files);
-    const videoFile=$("video").files[0];
+const btn=$("saveBtn");
+btn.disabled=true;
+$("message").classList.add("hidden");
 
-    if(imageFiles.length>10)throw new Error("Maximum 10 images allowed.");
-    if(imageFiles.some(f=>!f.type.startsWith("image/")))
-      throw new Error("Please select valid image files.");
-    if(videoFile && !["video/mp4","video/webm"].includes(videoFile.type))
-      throw new Error("Please select an MP4 or WebM video.");
+try{
 
-    const variationLines=$("variations").value.split("\n")
-      .map(x=>x.trim()).filter(Boolean);
+const imageFiles=Array.from($("images").files);
+const videoFile=$("video").files[0];
 
-    const variations=variationLines.map(line=>{
-      const parts=line.split("|");
-      if(parts.length!==2 || !parts[0].trim() ||
-         !Number.isFinite(Number(parts[1])) || Number(parts[1])<0)
-        throw new Error("Variation format is invalid. Use Name | Price.");
-      return {
-        variation_name:parts[0].trim(),
-        wholesale_price:Number(parts[1])
-      };
-    });
+if(imageFiles.some(f=>!f.type.startsWith("image/"))){
+throw new Error("Please select valid image files.");
+}
 
-    const price=Number($("price").value);
-    if(!Number.isFinite(price)||price<0)throw new Error("Enter a valid wholesale price.");
+if(videoFile&&!["video/mp4","video/webm"].includes(videoFile.type)){
+throw new Error("Please select an MP4 or WebM video.");
+}
 
-    const {data:product,error}=await db.from("products").insert({
-      name:$("name").value.trim(),
-      category_id:Number($("category").value),
-      sku:$("sku").value.trim()||null,
-      description:$("description").value.trim(),
-      wholesale_price:price,
-      stock_status:$("stock").value
-    }).select().single();
+const removedImages=Array.from(
+document.querySelectorAll(".removeImage:checked")
+).map(x=>x.value);
 
-    if(error)throw error;
+const keptImages=existingImages.filter(
+im=>!removedImages.includes(im.image_url)
+);
 
-    for(let i=0;i<imageFiles.length;i++){
-      const file=imageFiles[i];
-      const path=`${product.id}/${crypto.randomUUID()}-${file.name}`;
-      const url=await uploadFile(file,path);
-      const {error:imageError}=await db.from("product_images").insert({
-        product_id:product.id,
-        image_url:url,
-        display_order:i+1
-      });
-      if(imageError)throw imageError;
-    }
+if(keptImages.length+imageFiles.length>10){
+throw new Error(
+`Maximum 10 images allowed. You currently have ${keptImages.length} image(s) remaining.`
+);
+}
 
-    if(videoFile){
-      const path=`${product.id}/video-${crypto.randomUUID()}-${videoFile.name}`;
-      const videoUrl=await uploadFile(videoFile,path);
-      const {error:videoError}=await db.from("products")
-        .update({video_url:videoUrl}).eq("id",product.id);
-      if(videoError)throw videoError;
-    }
+const variations=parseVariations();
 
-    if(variations.length){
-      const rows=variations.map(v=>({...v,product_id:product.id}));
-      const {error:variationError}=await db.from("product_variations").insert(rows);
-      if(variationError)throw variationError;
-    }
+const price=Number($("price").value);
 
-    $("productForm").reset();
-    message("Product saved successfully!");
-    await loadProducts();
-  }catch(err){
-    message("Error: "+err.message,true);
-  }finally{
-    btn.disabled=false;
-  }
+if(!Number.isFinite(price)||price<0){
+throw new Error("Enter a valid wholesale price.");
+}
+
+const productData={
+name:$("name").value.trim(),
+category_id:Number($("category").value),
+sku:$("sku").value.trim()||null,
+description:$("description").value.trim(),
+wholesale_price:price,
+stock_status:$("stock").value
+};
+
+if(!productData.name){
+throw new Error("Enter a product name.");
+}
+
+let productId=editingProductId;
+
+if(editingProductId){
+
+const {error}=await db
+.from("products")
+.update(productData)
+.eq("id",editingProductId);
+
+if(error)throw error;
+
+}else{
+
+const {data,error}=await db
+.from("products")
+.insert(productData)
+.select()
+.single();
+
+if(error)throw error;
+
+productId=data.id;
+}
+
+// Remove selected image database records
+for(const url of removedImages){
+
+const {error}=await db
+.from("product_images")
+.delete()
+.eq("product_id",productId)
+.eq("image_url",url);
+
+if(error)throw error;
+}
+
+// Upload newly selected images
+let nextOrder=keptImages.reduce(
+(max,im)=>Math.max(max,Number(im.display_order)||0),0
+);
+
+for(const file of imageFiles){
+
+const url=await uploadFile(file,productId);
+
+nextOrder++;
+
+const {error}=await db
+.from("product_images")
+.insert({
+product_id:productId,
+image_url:url,
+display_order:nextOrder
+});
+
+if(error)throw error;
+}
+
+// Remove deleted image files from Storage
+if(removedImages.length){
+await removeStorageFiles(removedImages);
+}
+
+// Upload new video if selected
+if(videoFile){
+
+const videoUrl=await uploadFile(
+videoFile,
+productId,
+"video-"
+);
+
+const {error}=await db
+.from("products")
+.update({video_url:videoUrl})
+.eq("id",productId);
+
+if(error)throw error;
+}
+
+// Replace variations
+const {error:clearError}=await db
+.from("product_variations")
+.delete()
+.eq("product_id",productId);
+
+if(clearError)throw clearError;
+
+if(variations.length){
+
+const rows=variations.map(v=>({
+...v,
+product_id:productId
+}));
+
+const {error}=await db
+.from("product_variations")
+.insert(rows);
+
+if(error)throw error;
+}
+
+const wasEditing=Boolean(editingProductId);
+
+resetForm();
+
+message(
+wasEditing
+?"Product updated successfully!"
+:"Product saved successfully!"
+);
+
+await loadProducts();
+
+}catch(err){
+message("Error: "+err.message,true);
+}finally{
+btn.disabled=false;
+}
 });
 
 async function loadProducts(){
-  const box=$("productList");
-  const {data,error}=await db.from("products")
-    .select("id,name,sku,wholesale_price,stock_status")
-    .order("created_at",{ascending:false});
-  if(error){box.textContent="Could not load products: "+error.message;return;}
-  if(!data.length){box.textContent="No products added yet.";return;}
-  box.innerHTML=data.map(p=>`
-    <div style="padding:12px 0;border-bottom:1px solid #ddd">
-      <b>${escapeHtml(p.name)}</b><br>
-      <small>SKU: ${escapeHtml(p.sku||"N/A")} | Rs. ${Number(p.wholesale_price).toLocaleString("en-LK")} | ${escapeHtml(p.stock_status)}</small>
-    </div>
-  `).join("");
+
+const box=$("productList");
+box.textContent="Loading...";
+
+const {data,error}=await db
+.from("products")
+.select("id,name,sku,wholesale_price,stock_status")
+.order("created_at",{ascending:false});
+
+if(error){
+box.textContent="Could not load products: "+error.message;
+return;
+}
+
+if(!data||data.length===0){
+box.textContent="No products added yet.";
+return;
+}
+
+box.innerHTML=data.map(p=>`
+<div class="product">
+
+<b>${escapeHtml(p.name)}</b><br>
+
+<small>
+SKU: ${escapeHtml(p.sku||"N/A")}
+|
+Rs. ${Number(p.wholesale_price).toLocaleString("en-LK")}
+|
+${escapeHtml(p.stock_status||"")}
+</small>
+
+<div class="product-actions">
+
+<button type="button"
+onclick="editProduct('${escapeHtml(p.id)}')">
+Edit
+</button>
+
+<button type="button"
+class="danger"
+onclick="deleteProduct('${escapeHtml(p.id)}','${escapeHtml(p.name)}')">
+Delete
+</button>
+
+</div>
+</div>
+`).join("");
 }
 
 db.auth.onAuthStateChange((_event,session)=>{
-  if(session)showAdmin();
+if(session){
+showAdmin();
+}else{
+$("adminBox").classList.add("hidden");
+$("loginBox").classList.remove("hidden");
+}
 });
 
 (async()=>{
-  const {data:{session}}=await db.auth.getSession();
-  if(session)await showAdmin();
+const {data:{session}}=await db.auth.getSession();
+if(session)await showAdmin();
 })();
 </script>
+
 </body>
 </html>

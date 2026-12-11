@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rayzon Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{margin:0;background:#f2f5fa;font-family:Arial;color:#172b4d}
+header{background:#102b55;color:white;padding:20px}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:18px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccd5e2;border-radius:7px;box-sizing:border-box}
+button{padding:12px 18px;border:0;border-radius:7px;background:#102b55;color:white;cursor:pointer;font-weight:bold}
+button.secondary{background:#68778b}
+button:disabled{opacity:.5}
+label{font-weight:bold;font-size:14px}
+h2{margin-top:0}
+.hidden{display:none}
+#message{padding:12px;border-radius:7px;margin:12px 0}
+.small{font-size:13px;color:#68778b}
+</style>
+</head>
+<body>
+<header>
+  <h2>RAYZON – Admin Panel</h2>
+  <div>Product Management</div>
+</header>
+<main>
+  <section class="card" id="loginBox">
+    <h2>Admin Login</h2>
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Admin email">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Admin password">
+    <button onclick="login()">Login</button>
+  </section>
+
+  <section id="adminBox" class="hidden">
+    <div class="card">
+      <h2>Welcome, Admin</h2>
+      <button class="secondary" onclick="logout()">Logout</button>
+      <p class="small">Only your authorized admin account can save products.</p>
+    </div>
+
+    <div class="card">
+      <h2>Add New Product</h2>
+      <form id="productForm">
+        <label>Product Name *</label>
+        <input id="name" required>
+
+        <label>Category *</label>
+        <select id="category" required></select>
+
+        <label>SKU</label>
+        <input id="sku">
+
+        <label>Description</label>
+        <textarea id="description" rows="4"></textarea>
+
+        <label>Wholesale Price (LKR) *</label>
+        <input id="price" type="number" min="0" step="0.01" required>
+
+        <label>Stock Status</label>
+        <select id="stock">
+          <option>In Stock</option>
+          <option>Out of Stock</option>
+          <option>Pre Order</option>
+        </select>
+
+        <label>Product Variations</label>
+        <textarea id="variations" rows="4"
+        placeholder="Example: 2GB RAM | 45000&#10;4GB RAM | 55000"></textarea>
+        <p class="small">ஒவ்வொரு Variation-ஐயும் தனி வரியில் எழுதவும். வடிவம்: பெயர் | விலை. Variations இல்லையெனில் காலியாக விடவும்.</p>
+
+        <label>Product Images (Maximum 10)</label>
+        <input id="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+        <p class="small">Upload செய்வதற்கு முன் படங்களின் எண்ணிக்கை மற்றும் அளவைச் சரிபார்க்கவும்.</p>
+
+        <label>Product Video (Optional, 1 video)</label>
+        <input id="video" type="file" accept="video/mp4,video/webm">
+
+        <button type="submit" id="saveBtn">Save Product</button>
+      </form>
+      <div id="message" class="hidden"></div>
+    </div>
+
+    <div class="card">
+      <h2>Existing Products</h2>
+      <div id="productList">Loading...</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SUPABASE_URL="https://bqsweyjgqouhzsclycry.supabase.co";
+const SUPABASE_KEY="sb_publishable_BFvnrvssoL2j3Qklo0FaEg_IU_20Ryo";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $=id=>document.getElementById(id);
+
+function message(text,error=false){
+  $("message").textContent=text;
+  $("message").style.background=error?"#ffe8e8":"#e3f6eb";
+  $("message").style.color=error?"#a00000":"#126238";
+  $("message").classList.remove("hidden");
+}
+
+async function login(){
+  const {data,error}=await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if(error){alert("Login failed: "+error.message);return;}
+  await showAdmin();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  $("adminBox").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+}
+
+async function showAdmin(){
+  const {data:{user}}=await db.auth.getUser();
+  if(!user)return;
+  $("loginBox").classList.add("hidden");
+  $("adminBox").classList.remove("hidden");
+  await loadCategories();
+  await loadProducts();
+}
+
+async function loadCategories(){
+  const {data,error}=await db.from("categories").select("id,name").order("name");
+  if(error){message(error.message,true);return;}
+  $("category").innerHTML=(data||[]).map(c=>
+    `<option value="${c.id}">${escapeHtml(c.name)}</option>`
+  ).join("");
+}
+
+function escapeHtml(s){
+  return String(s??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function uploadFile(file,path){
+  const {error}=await db.storage.from("product-media").upload(path,file,{
+    upsert:false,
+    contentType:file.type
+  });
+  if(error)throw error;
+  const {data}=db.storage.from("product-media").getPublicUrl(path);
+  return data.publicUrl;
+}
+
+$("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=$("saveBtn");
+  btn.disabled=true;
+  $("message").classList.add("hidden");
+
+  try{
+    const imageFiles=Array.from($("images").files);
+    const videoFile=$("video").files[0];
+
+    if(imageFiles.length>10)throw new Error("Maximum 10 images allowed.");
+    if(imageFiles.some(f=>!f.type.startsWith("image/")))
+      throw new Error("Please select valid image files.");
+    if(videoFile && !["video/mp4","video/webm"].includes(videoFile.type))
+      throw new Error("Please select an MP4 or WebM video.");
+
+    const variationLines=$("variations").value.split("\n")
+      .map(x=>x.trim()).filter(Boolean);
+
+    const variations=variationLines.map(line=>{
+      const parts=line.split("|");
+      if(parts.length!==2 || !parts[0].trim() ||
+         !Number.isFinite(Number(parts[1])) || Number(parts[1])<0)
+        throw new Error("Variation format is invalid. Use Name | Price.");
+      return {
+        variation_name:parts[0].trim(),
+        wholesale_price:Number(parts[1])
+      };
+    });
+
+    const price=Number($("price").value);
+    if(!Number.isFinite(price)||price<0)throw new Error("Enter a valid wholesale price.");
+
+    const {data:product,error}=await db.from("products").insert({
+      name:$("name").value.trim(),
+      category_id:Number($("category").value),
+      sku:$("sku").value.trim()||null,
+      description:$("description").value.trim(),
+      wholesale_price:price,
+      stock_status:$("stock").value
+    }).select().single();
+
+    if(error)throw error;
+
+    for(let i=0;i<imageFiles.length;i++){
+      const file=imageFiles[i];
+      const path=`${product.id}/${crypto.randomUUID()}-${file.name}`;
+      const url=await uploadFile(file,path);
+      const {error:imageError}=await db.from("product_images").insert({
+        product_id:product.id,
+        image_url:url,
+        display_order:i+1
+      });
+      if(imageError)throw imageError;
+    }
+
+    if(videoFile){
+      const path=`${product.id}/video-${crypto.randomUUID()}-${videoFile.name}`;
+      const videoUrl=await uploadFile(videoFile,path);
+      const {error:videoError}=await db.from("products")
+        .update({video_url:videoUrl}).eq("id",product.id);
+      if(videoError)throw videoError;
+    }
+
+    if(variations.length){
+      const rows=variations.map(v=>({...v,product_id:product.id}));
+      const {error:variationError}=await db.from("product_variations").insert(rows);
+      if(variationError)throw variationError;
+    }
+
+    $("productForm").reset();
+    message("Product saved successfully!");
+    await loadProducts();
+  }catch(err){
+    message("Error: "+err.message,true);
+  }finally{
+    btn.disabled=false;
+  }
+});
+
+async function loadProducts(){
+  const box=$("productList");
+  const {data,error}=await db.from("products")
+    .select("id,name,sku,wholesale_price,stock_status")
+    .order("created_at",{ascending:false});
+  if(error){box.textContent="Could not load products: "+error.message;return;}
+  if(!data.length){box.textContent="No products added yet.";return;}
+  box.innerHTML=data.map(p=>`
+    <div style="padding:12px 0;border-bottom:1px solid #ddd">
+      <b>${escapeHtml(p.name)}</b><br>
+      <small>SKU: ${escapeHtml(p.sku||"N/A")} | Rs. ${Number(p.wholesale_price).toLocaleString("en-LK")} | ${escapeHtml(p.stock_status)}</small>
+    </div>
+  `).join("");
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+  if(session)showAdmin();
+});
+
+(async()=>{
+  const {data:{session}}=await db.auth.getSession();
+  if(session)await showAdmin();
+})();
+</script>
+</body>
+</html>

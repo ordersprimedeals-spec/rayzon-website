@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RAYZON | Wholesale Shopping</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root {
   --blue:#102b55;
@@ -14,13 +15,16 @@
   --text:#18263a;
   --muted:#68778b;
 }
+
 * {box-sizing:border-box}
+
 body {
   margin:0;
   font-family:Arial,sans-serif;
   color:var(--text);
   background:#f7f9fc;
 }
+
 header {
   background:var(--blue);
   color:white;
@@ -31,11 +35,33 @@ header {
   gap:15px;
   flex-wrap:wrap;
 }
-.logo {font-size:27px;font-weight:900;letter-spacing:3px}
+
+.logo {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
 .logo span {color:#64b5ff}
-nav {display:flex;gap:22px;flex-wrap:wrap}
-nav a {color:white;text-decoration:none;font-size:14px}
-.header-actions {display:flex;gap:10px;align-items:center}
+
+nav {
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.header-actions {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
 button {
   border:0;
   cursor:pointer;
@@ -43,14 +69,31 @@ button {
   padding:11px 16px;
   font-weight:bold;
 }
-.blue-btn {background:var(--blue);color:white}
-.white-btn {background:white;color:var(--blue)}
-.search-area {padding:15px 5%;background:white}
-.search-area input {
-  width:100%;max-width:650px;
-  padding:14px;border:1px solid #dce3ed;
-  border-radius:8px;font-size:15px;
+
+.blue-btn {
+  background:var(--blue);
+  color:white;
 }
+
+.white-btn {
+  background:white;
+  color:var(--blue);
+}
+
+.search-area {
+  padding:15px 5%;
+  background:white;
+}
+
+.search-area input {
+  width:100%;
+  max-width:650px;
+  padding:14px;
+  border:1px solid #dce3ed;
+  border-radius:8px;
+  font-size:15px;
+}
+
 .hero {
   margin:25px auto;
   width:90%;
@@ -62,106 +105,286 @@ button {
   background:linear-gradient(100deg,#102b55 5%,#174b83 60%,#8bbce8);
   color:white;
 }
-.hero-content {padding:45px;width:60%}
-.hero h1 {font-size:42px;line-height:1.15;margin:0 0 15px}
-.hero p {font-size:17px;line-height:1.6}
+
+.hero-content {
+  padding:45px;
+  width:60%;
+}
+
+.hero h1 {
+  font-size:42px;
+  line-height:1.15;
+  margin:0 0 15px;
+}
+
+.hero p {
+  font-size:17px;
+  line-height:1.6;
+}
+
 .hero-image {
-  width:40%;height:340px;object-fit:cover;
+  width:40%;
+  height:340px;
+  object-fit:cover;
   object-position:center top;
 }
-.section {padding:25px 5%}
-.section-heading {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
+
+.section {
+  padding:25px 5%;
 }
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
 .section h2 {color:var(--blue)}
+
 .categories {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
   gap:15px;
 }
+
 .category {
-  background:white;padding:22px 12px;
-  text-align:center;border-radius:12px;
-  border:1px solid #e5eaf1;cursor:pointer;
-  font-weight:bold;transition:.2s;
+  background:white;
+  padding:22px 12px;
+  text-align:center;
+  border-radius:12px;
+  border:1px solid #e5eaf1;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.2s;
 }
-.category:hover {transform:translateY(-4px);border-color:#7aaee9}
-.category .emoji {font-size:34px;display:block;margin-bottom:12px}
+
+.category:hover {
+  transform:translateY(-4px);
+  border-color:#7aaee9;
+}
+
+.category .emoji {
+  font-size:34px;
+  display:block;
+  margin-bottom:12px;
+}
+
+/* PRODUCT GRID - DESKTOP: 4 COLUMNS */
 .products {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:20px;
 }
+
 .product {
-  background:white;border-radius:13px;
-  overflow:hidden;border:1px solid #e5eaf1;
+  background:white;
+  border-radius:13px;
+  overflow:hidden;
+  border:1px solid #e5eaf1;
+  min-width:0;
 }
+
 .product img {
-  width:100%;height:190px;object-fit:cover;
+  width:100%;
+  height:190px;
+  object-fit:cover;
   background:#eef2f8;
 }
+
 .product-info {padding:15px}
-.product h3 {margin:5px 0 8px;color:var(--blue)}
+
+.product h3 {
+  margin:5px 0 8px;
+  color:var(--blue);
+}
+
 .product p {
-  color:var(--muted);font-size:13px;
-  line-height:1.5;display:-webkit-box;
-  -webkit-line-clamp:2;-webkit-box-orient:vertical;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
   overflow:hidden;
 }
-.price {font-size:19px;color:#1263b0;font-weight:bold;margin:12px 0}
+
+.price {
+  font-size:19px;
+  color:#1263b0;
+  font-weight:bold;
+  margin:12px 0;
+}
+
 .product select {
-  width:100%;padding:10px;border:1px solid #dce3ed;
-  border-radius:6px;margin:5px 0;
+  width:100%;
+  padding:10px;
+  border:1px solid #dce3ed;
+  border-radius:6px;
+  margin:5px 0;
+  min-width:0;
 }
-.product-buttons {display:flex;gap:7px;flex-wrap:wrap}
-.product-buttons button {flex:1;font-size:12px;padding:10px 6px}
-.stock {font-size:12px;color:#18834c}
-.empty {padding:40px;text-align:center;color:var(--muted)}
+
+.product-buttons {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.product-buttons button {
+  flex:1;
+  font-size:12px;
+  padding:10px 6px;
+}
+
+.stock {
+  font-size:12px;
+  color:#18834c;
+}
+
+.empty {
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
 footer {
-  background:var(--blue);color:white;
-  padding:35px 5%;margin-top:40px;
+  background:var(--blue);
+  color:white;
+  padding:35px 5%;
+  margin-top:40px;
 }
+
 footer a {color:white}
+
 .cart-panel {
-  position:fixed;right:0;top:0;height:100%;
-  width:min(400px,100%);background:white;
-  z-index:10;box-shadow:-5px 0 25px #0002;
-  padding:22px;overflow:auto;display:none;
+  position:fixed;
+  right:0;
+  top:0;
+  height:100%;
+  width:min(400px,100%);
+  background:white;
+  z-index:10;
+  box-shadow:-5px 0 25px #0002;
+  padding:22px;
+  overflow:auto;
+  display:none;
 }
+
 .cart-panel.open {display:block}
+
 .cart-row {
-  padding:12px 0;border-bottom:1px solid #e5eaf1;
+  padding:12px 0;
+  border-bottom:1px solid #e5eaf1;
 }
-.cart-row button {padding:5px 9px;margin:3px}
+
+.cart-row button {
+  padding:5px 9px;
+  margin:3px;
+}
+
 .modal {
-  display:none;position:fixed;inset:0;
-  background:#0008;z-index:20;
-  align-items:center;justify-content:center;padding:15px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:20;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
 }
+
 .modal.open {display:flex}
+
 .modal-box {
-  background:white;border-radius:13px;
-  padding:23px;width:min(450px,100%);
-  max-height:90vh;overflow:auto;
+  background:white;
+  border-radius:13px;
+  padding:23px;
+  width:min(450px,100%);
+  max-height:90vh;
+  overflow:auto;
 }
-.modal-box input,.modal-box textarea {
-  width:100%;padding:12px;margin:7px 0 13px;
-  border:1px solid #dce3ed;border-radius:7px;
+
+.modal-box input,
+.modal-box textarea {
+  width:100%;
+  padding:12px;
+  margin:7px 0 13px;
+  border:1px solid #dce3ed;
+  border-radius:7px;
 }
-@media(max-width:700px) {
+
+/* TABLET: 3 PRODUCTS PER ROW */
+@media (min-width:701px) and (max-width:1000px) {
+  .products {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+  }
+}
+
+/* MOBILE: 2 PRODUCTS PER ROW */
+@media (max-width:700px) {
   .hero {display:block}
-  .hero-content {width:100%;padding:30px 23px}
+
+  .hero-content {
+    width:100%;
+    padding:30px 23px;
+  }
+
   .hero h1 {font-size:31px}
-  .hero-image {width:100%;height:230px}
+
+  .hero-image {
+    width:100%;
+    height:230px;
+  }
+
   nav {gap:12px}
+
+  .products {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .product img {height:145px}
+
+  .product-info {padding:10px}
+
+  .product h3 {
+    font-size:15px;
+  }
+
+  .product p {
+    font-size:12px;
+  }
+
+  .price {
+    font-size:16px;
+  }
+
+  .product select {
+    font-size:12px;
+    padding:8px 5px;
+  }
+
+  .product-buttons {
+    gap:5px;
+  }
+
+  .product-buttons button {
+    font-size:11px;
+    padding:9px 4px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">RAY<span>Z</span>ON</div>
+
   <nav>
     <a href="#">Home</a>
     <a href="#categories">Categories</a>
@@ -169,6 +392,7 @@ footer a {color:white}
     <a href="#about">About Us</a>
     <a href="#contact">Contact</a>
   </nav>
+
   <div class="header-actions">
     <button class="white-btn" onclick="toggleLanguage()">EN / සිං</button>
     <button class="white-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
@@ -176,9 +400,11 @@ footer a {color:white}
 </header>
 
 <div class="search-area">
-  <input id="search" type="search"
-  placeholder="Search wholesale products..."
-  oninput="renderProducts()">
+  <input
+    id="search"
+    type="search"
+    placeholder="Search wholesale products..."
+    oninput="renderProducts()">
 </div>
 
 <section class="hero">
@@ -186,27 +412,51 @@ footer a {color:white}
     <h1>Your Trusted Wholesale Shopping Partner</h1>
     <p>Quality Products. Wholesale Prices. Better Business.</p>
     <p>Discover great products and grow your business with Rayzon.</p>
+
     <a href="#products">
       <button class="white-btn">Shop Products →</button>
     </a>
   </div>
-  <img class="hero-image"
-  src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800"
-  alt="Rayzon brand ambassador">
+
+  <img
+    class="hero-image"
+    src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800"
+    alt="Rayzon brand ambassador">
 </section>
 
 <section class="section" id="categories">
   <div class="section-heading">
     <h2>Shop by Categories</h2>
   </div>
+
   <div class="categories" id="categoryList">
-    <div class="category" onclick="filterCategory('Vehicle Modification')"><span class="emoji">🚗</span>Vehicle Modification</div>
-    <div class="category" onclick="filterCategory('Laptops & Accessories')"><span class="emoji">💻</span>Laptops & Accessories</div>
-    <div class="category" onclick="filterCategory('Mobile & Accessories')"><span class="emoji">📱</span>Mobile & Accessories</div>
-    <div class="category" onclick="filterCategory('Clothing')"><span class="emoji">👕</span>Clothing</div>
-    <div class="category" onclick="filterCategory('Health & Beauty')"><span class="emoji">✨</span>Health & Beauty</div>
-    <div class="category" onclick="filterCategory('Home Appliances')"><span class="emoji">🏠</span>Home Appliances</div>
-    <div class="category" onclick="filterCategory('Other Products')"><span class="emoji">📦</span>Other Products</div>
+    <div class="category" onclick="filterCategory('Vehicle Modification')">
+      <span class="emoji">🚗</span>Vehicle Modification
+    </div>
+
+    <div class="category" onclick="filterCategory('Laptops & Accessories')">
+      <span class="emoji">💻</span>Laptops & Accessories
+    </div>
+
+    <div class="category" onclick="filterCategory('Mobile & Accessories')">
+      <span class="emoji">📱</span>Mobile & Accessories
+    </div>
+
+    <div class="category" onclick="filterCategory('Clothing')">
+      <span class="emoji">👕</span>Clothing
+    </div>
+
+    <div class="category" onclick="filterCategory('Health & Beauty')">
+      <span class="emoji">✨</span>Health & Beauty
+    </div>
+
+    <div class="category" onclick="filterCategory('Home Appliances')">
+      <span class="emoji">🏠</span>Home Appliances
+    </div>
+
+    <div class="category" onclick="filterCategory('Other Products')">
+      <span class="emoji">📦</span>Other Products
+    </div>
   </div>
 </section>
 
@@ -215,6 +465,7 @@ footer a {color:white}
     <h2>Wholesale Products</h2>
     <button class="blue-btn" onclick="filterCategory('')">View All</button>
   </div>
+
   <div id="productList" class="products">
     <div class="empty">Loading products...</div>
   </div>
@@ -222,7 +473,10 @@ footer a {color:white}
 
 <section class="section" id="about">
   <h2>About Rayzon</h2>
-  <p>Rayzon is your wholesale shopping partner, serving shop owners and resellers with quality products and competitive wholesale prices.</p>
+  <p>
+    Rayzon is your wholesale shopping partner, serving shop owners and
+    resellers with quality products and competitive wholesale prices.
+  </p>
 </section>
 
 <footer id="contact">
@@ -230,7 +484,11 @@ footer a {color:white}
   <p>Your Trusted Wholesale Shopping Partner</p>
   <p>📍 Gampola City Center, Gampola, Sri Lanka</p>
   <p>📞 +94 761 185 925</p>
-  <a href="https://wa.me/94761185925" target="_blank">Contact us on WhatsApp</a>
+
+  <a href="https://wa.me/94761185925" target="_blank">
+    Contact us on WhatsApp
+  </a>
+
   <p>© 2026 Rayzon. All Rights Reserved.</p>
 </footer>
 
@@ -240,7 +498,13 @@ footer a {color:white}
   <h2>Your Shopping Cart</h2>
   <div id="cartItems"></div>
   <h3 id="cartTotal">Total: Rs. 0.00</h3>
-  <button class="blue-btn" style="width:100%" onclick="checkout()">Proceed to Order</button>
+
+  <button
+    class="blue-btn"
+    style="width:100%"
+    onclick="checkout()">
+    Proceed to Order
+  </button>
 </div>
 
 <!-- PRODUCT DETAILS -->
@@ -256,17 +520,28 @@ footer a {color:white}
   <div class="modal-box">
     <button onclick="closeModal('checkoutModal')">✕ Close</button>
     <h2>Order Details</h2>
+
     <form id="checkoutForm">
       <label>Your Name</label>
       <input id="customerName" required>
+
       <label>Contact Number</label>
       <input id="customerPhone" type="tel" required>
+
       <label>Delivery Address</label>
       <textarea id="customerAddress" required></textarea>
+
       <label>District</label>
       <input id="customerDistrict" required>
+
       <div id="advanceInfo"></div>
-      <button class="blue-btn" style="width:100%" type="submit">Confirm via WhatsApp</button>
+
+      <button
+        class="blue-btn"
+        style="width:100%"
+        type="submit">
+        Confirm via WhatsApp
+      </button>
     </form>
   </div>
 </div>
@@ -283,61 +558,131 @@ let cart = [];
 let selectedCategory = "";
 let sinhala = false;
 
-const money = n => "Rs. " + Number(n || 0).toLocaleString("en-LK",{minimumFractionDigits:2});
-const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n =>
+  "Rs. " + Number(n || 0).toLocaleString("en-LK", {
+    minimumFractionDigits:2
+  });
+
+const safe = s =>
+  String(s ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
 
 async function loadProducts() {
   const box = document.getElementById("productList");
+
   const {data,error} = await db
     .from("products")
     .select("*, categories(name), product_images(image_url,display_order), product_variations(id,variation_name,wholesale_price,stock_status)")
     .order("created_at",{ascending:false});
 
   if(error) {
-    box.innerHTML = '<div class="empty">Products could not be loaded. Please check your Supabase settings.</div>';
+    box.innerHTML =
+      '<div class="empty">Products could not be loaded. Please check your Supabase settings.</div>';
     console.error(error);
     return;
   }
+
   products = data || [];
   renderProducts();
 }
 
 function renderProducts() {
   const term = document.getElementById("search").value.toLowerCase();
+
   const filtered = products.filter(p => {
-    const matchText = (p.name+" "+(p.description||"")+" "+(p.sku||"")).toLowerCase().includes(term);
-    const matchCategory = !selectedCategory || p.categories?.name === selectedCategory;
+    const matchText =
+      (p.name+" "+(p.description||"")+" "+(p.sku||""))
+      .toLowerCase()
+      .includes(term);
+
+    const matchCategory =
+      !selectedCategory || p.categories?.name === selectedCategory;
+
     return matchText && matchCategory;
   });
+
   const box = document.getElementById("productList");
+
   if(!filtered.length) {
-    box.innerHTML = '<div class="empty">No products available yet. Please check again soon.</div>';
+    box.innerHTML =
+      '<div class="empty">No products available yet. Please check again soon.</div>';
     return;
   }
+
   box.innerHTML = filtered.map(p => {
-    const imgs = (p.product_images||[]).sort((a,b)=>a.display_order-b.display_order);
-    const image = imgs[0]?.image_url || "https://placehold.co/600x400/eef4fc/102b55?text=RAYZON";
+    const imgs = (p.product_images||[])
+      .sort((a,b)=>a.display_order-b.display_order);
+
+    const image =
+      imgs[0]?.image_url ||
+      "https://placehold.co/600x400/eef4fc/102b55?text=RAYZON";
+
     const variations = p.product_variations || [];
-    const firstPrice = variations.length ? variations[0].wholesale_price : p.wholesale_price;
+
+    const firstPrice = variations.length
+      ? variations[0].wholesale_price
+      : p.wholesale_price;
+
     return `
     <article class="product">
-      <img src="${safe(image)}" alt="${safe(p.name)}" loading="lazy">
+      <img
+        src="${safe(image)}"
+        alt="${safe(p.name)}"
+        loading="lazy">
+
       <div class="product-info">
         <small>${safe(p.categories?.name || "Rayzon Product")}</small>
+
         <h3>${safe(p.name)}</h3>
+
         <p>${safe(p.description || "")}</p>
-        <div class="price" id="price-${p.id}">${money(firstPrice)}</div>
-        ${variations.length ? `<select id="variation-${p.id}" onchange="changePrice(${p.id})">
-          ${variations.map(v=>`<option value="${v.id}" data-price="${Number(v.wholesale_price)}">${safe(v.variation_name)} - ${money(v.wholesale_price)}</option>`).join("")}
-        </select>` : ""}
-        <small>SKU: ${safe(p.sku || "N/A")}</small>
-        <p class="stock">${safe(p.stock_status || "In Stock")}</p>
-        <div class="product-buttons">
-          <button class="blue-btn" onclick="addToCart(${p.id})">Add to Cart</button>
-          <button class="blue-btn" onclick="showDetails(${p.id})">See More</button>
-          <button class="white-btn" onclick="shareProduct(${p.id})">Share</button>
+
+        <div class="price" id="price-${p.id}">
+          ${money(firstPrice)}
         </div>
-        <p><a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Rayzon, I am interested in "+p.name)}" target="_blank">WhatsApp Enquiry</a></p>
+
+        ${variations.length ? `
+          <select id="variation-${p.id}" onchange="changePrice(${p.id})">
+            ${variations.map(v=>`
+              <option
+                value="${v.id}"
+                data-price="${Number(v.wholesale_price)}">
+                ${safe(v.variation_name)} - ${money(v.wholesale_price)}
+              </option>
+            `).join("")}
+          </select>
+        ` : ""}
+
+        <small>SKU: ${safe(p.sku || "N/A")}</small>
+
+        <p class="stock">${safe(p.stock_status || "In Stock")}</p>
+
+        <div class="product-buttons">
+          <button class="blue-btn" onclick="addToCart(${p.id})">
+            Add to Cart
+          </button>
+
+          <button class="blue-btn" onclick="showDetails(${p.id})">
+            See More
+          </button>
+
+          <button class="white-btn" onclick="shareProduct(${p.id})">
+            Share
+          </button>
+        </div>
+
+        <p>
+          <a
+            href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Rayzon, I am interested in "+p.name)}"
+            target="_blank">
+            WhatsApp Enquiry
+          </a>
+        </p>
       </div>
     </article>`;
   }).join("");
@@ -346,116 +691,243 @@ function renderProducts() {
 function changePrice(id) {
   const select = document.getElementById("variation-"+id);
   const price = select.options[select.selectedIndex].dataset.price;
+
   document.getElementById("price-"+id).textContent = money(price);
 }
 
 function filterCategory(name) {
   selectedCategory = name;
   document.getElementById("search").value = "";
+
   renderProducts();
-  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+
+  document.getElementById("products").scrollIntoView({
+    behavior:"smooth"
+  });
 }
 
 function getSelected(p) {
   const select = document.getElementById("variation-"+p.id);
+
   if(select) {
-    const variation = (p.product_variations||[]).find(v=>String(v.id)===select.value);
-    return variation ? {name:variation.variation_name,price:Number(variation.wholesale_price)} : null;
+    const variation = (p.product_variations||[])
+      .find(v=>String(v.id)===select.value);
+
+    return variation
+      ? {
+          name:variation.variation_name,
+          price:Number(variation.wholesale_price)
+        }
+      : null;
   }
-  return {name:"Standard",price:Number(p.wholesale_price||0)};
+
+  return {
+    name:"Standard",
+    price:Number(p.wholesale_price||0)
+  };
 }
 
 function addToCart(id) {
   const p = products.find(x=>x.id===id);
+
   if(!p) return;
+
   const choice = getSelected(p);
+
   if(!choice) return;
+
   const key = id+"-"+choice.name;
   const existing = cart.find(x=>x.key===key);
-  if(existing) existing.qty++;
-  else cart.push({key,id,name:p.name,variation:choice.name,price:choice.price,qty:1});
+
+  if(existing) {
+    existing.qty++;
+  } else {
+    cart.push({
+      key,
+      id,
+      name:p.name,
+      variation:choice.name,
+      price:choice.price,
+      qty:1
+    });
+  }
+
   updateCart();
   alert("Added to cart!");
 }
 
 function updateCart() {
-  document.getElementById("cartCount").textContent = cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById("cartCount").textContent =
+    cart.reduce((s,x)=>s+x.qty,0);
+
   const box = document.getElementById("cartItems");
-  if(!cart.length) box.innerHTML="<p>Your cart is empty.</p>";
-  else box.innerHTML=cart.map(x=>`
-    <div class="cart-row">
-      <b>${safe(x.name)}</b><br>
-      <small>${safe(x.variation)} | ${money(x.price)}</small><br>
-      Quantity:
-      <button onclick="changeQty('${safe(x.key)}',-1)">−</button>
-      ${x.qty}
-      <button onclick="changeQty('${safe(x.key)}',1)">+</button>
-      <button onclick="removeItem('${safe(x.key)}')">Remove</button>
-    </div>`).join("");
-  document.getElementById("cartTotal").textContent="Total: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+
+  if(!cart.length) {
+    box.innerHTML="<p>Your cart is empty.</p>";
+  } else {
+    box.innerHTML=cart.map(x=>`
+      <div class="cart-row">
+        <b>${safe(x.name)}</b><br>
+        <small>${safe(x.variation)} | ${money(x.price)}</small><br>
+
+        Quantity:
+
+        <button onclick="changeQty('${safe(x.key)}',-1)">−</button>
+        ${x.qty}
+        <button onclick="changeQty('${safe(x.key)}',1)">+</button>
+
+        <button onclick="removeItem('${safe(x.key)}')">
+          Remove
+        </button>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("cartTotal").textContent =
+    "Total: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
 }
 
 function changeQty(key,n) {
   const item=cart.find(x=>x.key===key);
-  if(!item)return;
+
+  if(!item) return;
+
   item.qty+=n;
-  if(item.qty<=0) cart=cart.filter(x=>x.key!==key);
+
+  if(item.qty<=0) {
+    cart=cart.filter(x=>x.key!==key);
+  }
+
   updateCart();
 }
+
 function removeItem(key) {
   cart=cart.filter(x=>x.key!==key);
   updateCart();
 }
-function openCart(){document.getElementById("cartPanel").classList.add("open");}
-function closeCart(){document.getElementById("cartPanel").classList.remove("open");}
+
+function openCart() {
+  document.getElementById("cartPanel").classList.add("open");
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("open");
+}
 
 function showDetails(id) {
   const p=products.find(x=>x.id===id);
-  if(!p)return;
-  const imgs=(p.product_images||[]).sort((a,b)=>a.display_order-b.display_order);
+
+  if(!p) return;
+
+  const imgs=(p.product_images||[])
+    .sort((a,b)=>a.display_order-b.display_order);
+
   document.getElementById("detailContent").innerHTML=`
     <h2>${safe(p.name)}</h2>
-    ${imgs.map(i=>`<img src="${safe(i.image_url)}" style="width:100%;max-height:300px;object-fit:contain;margin:5px 0">`).join("")}
-    ${p.video_url?`<video src="${safe(p.video_url)}" controls style="width:100%"></video>`:""}
+
+    ${imgs.map(i=>`
+      <img
+        src="${safe(i.image_url)}"
+        style="width:100%;max-height:300px;object-fit:contain;margin:5px 0">
+    `).join("")}
+
+    ${p.video_url ? `
+      <video
+        src="${safe(p.video_url)}"
+        controls
+        style="width:100%">
+      </video>
+    ` : ""}
+
     <p>${safe(p.description||"")}</p>
+
     <p><b>SKU:</b> ${safe(p.sku||"N/A")}</p>
+
     <p><b>Wholesale Price:</b> ${money(p.wholesale_price)}</p>
-    <button class="blue-btn" onclick="addToCart(${p.id})">Add to Cart</button>`;
+
+    <button class="blue-btn" onclick="addToCart(${p.id})">
+      Add to Cart
+    </button>
+  `;
+
   document.getElementById("detailModal").classList.add("open");
 }
 
-function closeModal(id){document.getElementById(id).classList.remove("open");}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
 
 async function shareProduct(id) {
   const p=products.find(x=>x.id===id);
-  const data={title:p.name,text:"Check this wholesale product at Rayzon",url:location.href};
-  if(navigator.share) await navigator.share(data);
-  else if(navigator.clipboard) {
+
+  const data={
+    title:p.name,
+    text:"Check this wholesale product at Rayzon",
+    url:location.href
+  };
+
+  if(navigator.share) {
+    await navigator.share(data);
+  } else if(navigator.clipboard) {
     await navigator.clipboard.writeText(data.text+" "+data.url);
     alert("Link copied!");
-  } else alert("Please copy the website address to share.");
+  } else {
+    alert("Please copy the website address to share.");
+  }
 }
 
 function checkout() {
-  if(!cart.length){alert("Your cart is empty.");return;}
+  if(!cart.length) {
+    alert("Your cart is empty.");
+    return;
+  }
+
   const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+
   document.getElementById("advanceInfo").innerHTML=
-    "<p><b>Order Total: "+money(total)+"</b></p><p>Advance Payment (10%): <b>"+money(total*.10)+"</b></p><small>Bank details will be provided by Rayzon.</small>";
+    "<p><b>Order Total: "+money(total)+"</b></p>"+
+    "<p>Advance Payment (10%): <b>"+money(total*.10)+"</b></p>"+
+    "<small>Bank details will be provided by Rayzon.</small>";
+
   closeCart();
+
   document.getElementById("checkoutModal").classList.add("open");
 }
 
 document.getElementById("checkoutForm").addEventListener("submit",e=>{
   e.preventDefault();
+
   const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
   const advance=total*.10;
-  const lines=cart.map(x=>`${x.name} - ${x.variation} x ${x.qty} = ${money(x.price*x.qty)}`).join("\n");
-  const message=`RAYZON WHOLESALE ORDER\n\nName: ${document.getElementById("customerName").value}\nContact: ${document.getElementById("customerPhone").value}\nAddress: ${document.getElementById("customerAddress").value}\nDistrict: ${document.getElementById("customerDistrict").value}\n\nORDER ITEMS:\n${lines}\n\nTotal: ${money(total)}\nAdvance (10%): ${money(advance)}\n\nPlease confirm my order and provide bank details.`;
-  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+
+  const lines=cart.map(x=>
+    `${x.name} - ${x.variation} x ${x.qty} = ${money(x.price*x.qty)}`
+  ).join("\n");
+
+  const message=`RAYZON WHOLESALE ORDER
+
+Name: ${document.getElementById("customerName").value}
+Contact: ${document.getElementById("customerPhone").value}
+Address: ${document.getElementById("customerAddress").value}
+District: ${document.getElementById("customerDistrict").value}
+
+ORDER ITEMS:
+${lines}
+
+Total: ${money(total)}
+Advance (10%): ${money(advance)}
+
+Please confirm my order and provide bank details.`;
+
+  window.open(
+    "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),
+    "_blank"
+  );
 });
 
 function toggleLanguage() {
   sinhala=!sinhala;
+
   alert(sinhala
     ?"සිංහල භාෂා ஆதரவு அடுத்த கட்டத்தில் முழுமைப்படுத்தப்படும்."
     :"English selected.");
@@ -464,5 +936,6 @@ function toggleLanguage() {
 updateCart();
 loadProducts();
 </script>
+
 </body>
 </html>
